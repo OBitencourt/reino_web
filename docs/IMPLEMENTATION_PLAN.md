@@ -43,8 +43,13 @@ Implementar e revisar por secção; passos recomendados:
 Reutilizar os tokens e layout aprovados, criar recursos autorais e otimizar imagens. Validar cada secção antes de adicionar camada de motion. Refatorar apenas o que é necessário. Não acrescentar filler.
 **Gate:** screenshot full page e detalhe desktop/mobile, CTA e navegação ancorada funcionais, reduzido/fallback sem perda de conteúdo, sem layout shift grave, teste de formulário com mock.
 
+### Segunda ronda de polimento da fase 3
+- A seleção autorizada por Arthur substitui a do levantamento original, também na rota /portfolio. Flux e Shard são estudos de UX/UI. Conservar imagens e destinos Dribbble.
+- Integrar Lenis global, animações SVG nos serviços, sequência de formas no Processo e variação da escultura do Sobre. Comparar transferências antes e depois, testar em movimento, documentar vídeos e fallbacks.
+- Aguardar nova aprovação visual antes da fase 4.
+
 ## Fase 4 — Portfólio e cases
-- Atualizar /portfolio preservando os quatro projetos do baseline. Otimizar imagens (DesignVault é ~4.8 MB; outras também grandes). Dados tipados simples, sem CMS obrigatório.
+- Manter Flux e Shard e confirmar o estado de cada projeto com Arthur antes de qualquer alteração. Otimizar imagens. Dados tipados simples, sem CMS obrigatório.
 - Se aprovado, adicionar /portfolio/[slug] e cases completos baseados nos materiais disponíveis. Validar links externos, sem inventar live demos ou métricas. Se faltar material, indicar projeto conceptual/estudo e não escrever resultados fictícios.
 - Verificar SEO/metadados por rota, links, voltar, transições e 404. Não duplicar informação irrelevante.
 **Gate:** todos os links e páginas existentes não regrediram; casos têm conteúdo real e imagens legíveis; projetos futuros são separados e identificados.
@@ -68,7 +73,7 @@ Confirmar domínio, deploy, variáveis e canal de contacto. Não publicar nem fa
 | Interação | roteiro de teclado, menu, links, CTA, scroll e estados do formulário |
 | 3D | silhueta frontal, GLB reaberto, tamanho, fallback, reduced-motion |
 | Performance | assets principais e medições comparáveis quando disponíveis |
-| Conteúdo | serviços reais, quatro projetos e links, sem provas sociais inventadas |
+| Conteúdo | serviços reais, dois estudos de UX/UI e links de design, sem provas sociais inventadas |
 | Entrega | o que foi feito, o que falta e passos de revisão; nenhum deploy automático |
 
 ## Sequência sugerida de commits (Arthur decide quando executar)

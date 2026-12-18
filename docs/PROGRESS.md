@@ -1,5 +1,9 @@
 # Reino Web 2.0 · 18 de dezembro de 2026
 
+**Preparação para integrar em master** · [Inventário e proposta de arquivo](MERGE_PREPARATION.md). Os links de revisão abaixo remetem para ficheiros locais. As capturas das fases 2 e 3, os vídeos e o índice HTML não são distribuídos num clone novo. As provas iniciais continuam rastreadas. A auditoria atualizou o .gitignore e confirmou os recursos usados pelo site. Nenhum original foi retirado. A decisão de arquivo e a integração ficam pendentes.
+
+**Estado atual** · [Segunda ronda de polimento da fase 3](#segunda-ronda-de-polimento-da-fase-3) · [Vídeos e capturas](evidence/polish/index.html). As entradas anteriores descrevem versões históricas. A seleção pública atual inclui apenas Flux e Shard.
+
 ## Fase 0 · Observado e testado
 
 Checkout limpo em `redesign/reino-web-v2`, a acompanhar a branch homónima de origin. Li AGENTS e os quatro documentos. Next 15.3.2 App Router, React 19.1, TypeScript 5.8.3 estrito, Tailwind 4.1.7 via PostCSS, Motion 12.23.12, styled-components 6.1.18 com compiler e registry. Página inicial client, portfólio com quatro projetos, EmailJS 4.4.1 em Contact. Mantive os componentes e dados existentes. Sem envio de email.
@@ -101,3 +105,152 @@ O [script de poster](../scripts/blender/poster.mjs) usa sharp disponível no loc
 ### Próximo checkpoint
 
 Aguardar Arthur para escolher acabamento, pose, tipografia, texto PT-PT, composição e movimento. Confirmar experiência em GPU real e touch. Manter /lab/hero fora da navegação e retirar ou desativar antes de lançamento. Fase 2 pendente de autorização. Sem commit, push, merge ou deploy. Sugestão de commit para depois da aprovação — `feat: prototype hero and brand sculpture`.
+
+
+## 18 de dezembro · Aprovação do protótipo
+
+Arthur aprovou as fases 0 e 1, incluindo o acabamento A, a escultura, montagem, cursor, scroll, composição, Space Grotesk com Manrope, direção Editorial & Imersivo e português europeu. Autorizou as fases 2 e 3 por ordem, com validação intermédia. Retomei a branch limpa em c57feb7. Reli os cinco documentos e este registo, conferi Node, npm, Playwright, Chrome e Blender portátil.
+
+## Fase 2 · Migração validada antes do redesign
+
+- Removi styled-components, compilador, registry, folhas de estilos em TS, wrappers de animação e os pacotes Motion e Axios sem consumidores. Usei npm uninstall, atualizei o lockfile, mantive as versões de React, Next e Tailwind e não adicionei bibliotecas. O primeiro npm ci encontrou EPERM na DLL de lightningcss. Repeti após a libertação do ficheiro e instalou 355 pacotes. Pesquisa em app, src e manifestos sem referências ativas.
+- Apliquei os tokens Tailwind v4 e as duas fontes no layout global em pt-PT. Retirei o bloqueio de scroll e os posicionamentos que provocavam overflow. Páginas de servidor, navegação sem router.push, destino #home, skip link, foco e menu popover com fecho por Escape e por seleção. Mantive a rota do laboratório.
+- Substituí o Contact e o Toasty em JS por uma secção de servidor e um formulário TypeScript com feedback persistente em role=status. Preservei serviço, template, chave pública, campos, destinatário, telefone e email. Validação nativa, bloqueio durante o pedido, retenção em erro e limpeza em sucesso. Sem pedidos reais.
+- Portfólio agora com links semânticos, categorias sem botões falsos, descrições traduzidas e imagens dimensionadas. Mantive os quatro projetos, IDs, categorias, imagens de origem e seis URLs. Sem cases ou páginas novas.
+- `npm ci`, `npx tsc --noEmit`, `npm run lint`, `npm run build` e `git diff --check` passaram. Avisos do npm sobre scripts, do Node sobre module.register e localStorage e do Git sobre LF/CRLF. First Load JS da página inicial de transição passou de 162 para 112 kB. Portfólio 110 kB e laboratório 112 kB.
+
+| Chrome em produção local | 1440 × 900 | 390 × 844 |
+| --- | --- | --- |
+| Página inicial intermédia | [Desktop](evidence/phase2/home-1440.jpg) | [Mobile](evidence/phase2/home-390.jpg) |
+| Portfólio | [Desktop](evidence/phase2/portfolio-1440.jpg) | [Mobile](evidence/phase2/portfolio-390.jpg) |
+| Hero aprovada | [Desktop](evidence/phase2/lab-1440.jpg) | [Mobile](evidence/phase2/lab-390.jpg) |
+
+Antes de iniciar a fase 3, conferi os screenshots e testei HTTP 200, pt-PT, um h1, ausência de overflow horizontal, skip link, Tab, Enter, Escape, âncoras de serviços e contacto, portfólio com quatro artigos e seis links externos. Formulário vazio bloqueado, submissão concorrente impedida, resposta 400 simulada manteve os valores e 200 simulada limpou os campos. Apenas o erro HTTP deliberado na consola. As imagens desta tabela documentam o estado intermédio.
+
+## Fase 3 · Homepage para aprovação visual
+
+[Homepage completa em desktop](evidence/phase3/full-1440.jpg) · [Tablet](evidence/phase3/full-768.jpg) · [Mobile](evidence/phase3/full-390.jpg) · [Ecrã largo](evidence/phase3/full-1920.jpg)
+
+### Capturas por secção em produção local
+
+| Secção | Desktop | Tablet | Mobile |
+| --- | --- | --- | --- |
+| Hero | [1440](evidence/phase3/hero-1440.jpg) | [768](evidence/phase3/hero-768.jpg) | [390](evidence/phase3/hero-390.jpg) |
+| Projetos | [1440](evidence/phase3/projetos-1440.jpg) | [768](evidence/phase3/projetos-768.jpg) | [390](evidence/phase3/projetos-390.jpg) |
+| Serviços | [1440](evidence/phase3/services-1440.jpg) | [768](evidence/phase3/services-768.jpg) | [390](evidence/phase3/services-390.jpg) |
+| Processo | [1440](evidence/phase3/process-1440.jpg) | [768](evidence/phase3/process-768.jpg) | [390](evidence/phase3/process-390.jpg) |
+| Sobre | [1440](evidence/phase3/about-1440.jpg) | [768](evidence/phase3/about-768.jpg) | [390](evidence/phase3/about-390.jpg) |
+| Contacto | [1440](evidence/phase3/contact-1440.jpg) | [768](evidence/phase3/contact-768.jpg) | [390](evidence/phase3/contact-390.jpg) |
+| Rodapé | [1440](evidence/phase3/footer-1440.jpg) | [768](evidence/phase3/footer-768.jpg) | [390](evidence/phase3/footer-390.jpg) |
+| Destino do CTA | [1440](evidence/phase3/cta-1440.jpg) | [768](evidence/phase3/cta-768.jpg) | [390](evidence/phase3/cta-390.jpg) |
+
+### Decisões e implementação
+
+- [Página principal](../app/page.tsx) composta no servidor. A [Hero](../src/sections/Home/index.tsx) e o cabeçalho são partilhados com /lab/hero. Os destinos de Projetos na homepage são locais. No laboratório continuam a apontar para o portfólio. O SVG, GLB, poster e código em src/scenes/reino-logo permaneceram intactos, confirmado com git diff. Mantive o laboratório em noindex, nofollow e fora da navegação pública.
+- [Projetos](../src/sections/Projects.tsx) usa a [mesma fonte de dados do portfólio](../app/portfolio/projects.ts) e compõe duas filas de larguras alternadas. A imagem e o título abrem o design no Dribbble. Flux e Vault mantêm também a ligação ao código. Shard é identificado como conceito. Comparei IDs, caminhos das imagens e URLs com o checkout inicial. Os 14 valores coincidem. Sem classificações de cliente, resultados ou demos inventadas. Não criei páginas individuais, showreel ou projetos adicionais.
+- [Serviços](../src/sections/Services/index.tsx) usa details e summary nativos para explorar quatro serviços. O primeiro abre por defeito e os restantes podem ser comparados sem fechar o anterior. [Exemplo desktop](evidence/phase3/creative-1440.jpg) e [mobile](evidence/phase3/creative-390.jpg).
+- [Processo](../src/sections/Process.tsx) introduz uma pausa de fundo claro entre os dois momentos tridimensionais. Quatro ilustrações vetoriais originais passam da sobreposição de círculos à abertura de uma sequência de elipses. Revisei as amostras locais de Studio Freight, Locomotive e 14islands da fase 0 para a escala de imagem, os intervalos e a reorganização em mobile. Nenhum recurso foi importado dessas páginas.
+- [Sobre](../src/sections/About/index.tsx) apresenta a relação direta com o estúdio e uma nova composição feita no Blender com 31 lâminas da curva RUpper, rodadas 5,8 graus entre si. Mantive o par anodizado/prata. [Render](../assets/3d-source/studio.png), [fonte Blender](../assets/3d-source/studio.blend), [gerador](../scripts/blender/build_studio.py) e [WebP de 161 998 bytes](../public/images/reino-studio.webp). A página entrega variantes responsivas com next/image. A segunda escultura é uma imagem com movimento CSS subtil. Só a Hero usa WebGL.
+- [Contacto](../src/sections/Contact/index.tsx) fecha a página com a cor da marca e linhas que retomam as órbitas. O [formulário](../src/sections/Contact/ContactForm.tsx) conserva os três campos e os estados de envio. Os links de telefone e email funcionam sem JavaScript. O [rodapé](../src/components/Footer.tsx) reúne os atalhos e a assinatura tipográfica.
+- O [módulo de motion](../src/sections/motion.module.css) isola a máscara das imagens de projeto, o desenho das linhas, o movimento da escultura e a entrada da assinatura. Usa as timelines de vista nativas quando disponíveis e respeita a redução de movimento. A expansão suave dos serviços é progressiva. Layout e interação de base em Tailwind v4 e HTML. Não há segundo motor de scroll nem dependências adicionais.
+
+### Iteração no browser
+
+Inspecionei as secções em Chrome durante o desenvolvimento e de novo em produção local. Ajustei o espaçamento da assinatura, a densidade do processo no telefone, o contraste das órbitas do contacto e os intervalos dos serviços. Corrigi um breakpoint que mostrava o processo em duas colunas a 1440 px. O processo final tem quatro colunas a partir de 1280 px, duas em larguras intermédias e uma abaixo de 640 px. Em 390 × 844 o botão Enviar ficava parcialmente fora da janela depois da navegação pela Hero. Reduzi margens, espaçamento entre campos e altura inicial da mensagem. Na captura final o botão termina a 764 px do topo.
+
+[Montagem](evidence/phase3/assembly-1440.jpg) · [Cursor](evidence/phase3/cursor-1440.jpg) · [Saída por scroll](evidence/phase3/scroll-1440.jpg) · [Foco](evidence/phase3/focus-1440.jpg) · [Hover](evidence/phase3/hover-1440.jpg) · [Menu](evidence/phase3/menu-390.jpg)
+
+### Medições da última execução
+
+| Janela | LCP observado | CLS observado | Recursos iniciais |
+| --- | --- | --- | --- |
+| [320 × 640](evidence/phase3/full-320.jpg) | 88 ms | 0,0013 | 362 kB |
+| [360 × 800](evidence/phase3/full-360.jpg) | 112 ms | 0,0013 | 367 kB |
+| [390 × 844](evidence/phase3/full-390.jpg) | 72 ms | 0,0013 | 367 kB |
+| [768 × 1024](evidence/phase3/full-768.jpg) | 80 ms | 0,0018 | 403 kB |
+| [1024 × 768](evidence/phase3/full-1024.jpg) | 60 ms | 0,0010 | 776 kB |
+| [1280 × 720](evidence/phase3/full-1280.jpg) | 64 ms | 0,0012 | 821 kB |
+| [1440 × 900](evidence/phase3/full-1440.jpg) | 500 ms | 0 | 821 kB |
+| [1920 × 1080](evidence/phase3/full-1920.jpg) | 88 ms | 0,0008 | 871 kB |
+
+Produção local em Chrome 158 headless com Playwright Core 1.66.1, SwiftShader permitido, sem simulação de latência. Uma amostra por tamanho, ordem e cache influenciam os tempos. Resource Timing sem HTML, antes de forçar o carregamento das imagens inferiores para capturar a página completa. As capturas usaram touch em larguras abaixo de 1000 px. A aplicação decide pelo tipo de apontador, capacidade e preferências do browser. Nenhuma das oito janelas teve scroll horizontal da página. Os halos decorativos estão recortados dentro das respetivas secções. O indicador First Load JS do Next foi 115 kB em /, 110 kB em /portfolio e 113 kB em /lab/hero. O valor inicial da homepage anterior à migração era 162 kB. O indicador não inclui o carregamento dinâmico da cena.
+
+### Testes, problemas e limites
+
+- Passaram `npx tsc --noEmit`, `npm run lint`, `npm run build` e `git diff --check`. Um build incremental falhou com ENOENT no ficheiro de rastreio de favicon.ico. Guardei a pasta gerada .next em %TEMP%/reino-qa/phase3-build-cache. A compilação limpa gerou o ficheiro em falta e repeti as verificações e capturas. Permanecem avisos do Node referidos na fase 2. Em desenvolvimento, a captura que forçou as imagens inferiores a carregar provocou um aviso de prioridade do Next para a imagem de Sobre. Mantive o carregamento diferido por estar várias secções abaixo da Hero.
+- As três rotas devolveram 200 em mobile e desktop. Verifiquei título principal único, idioma, navegação por Tab, link para saltar conteúdo, Enter, Espaço, menu, Escape e restauro de foco, saída do menu por Tab, ida e regresso ao portfólio, âncoras de projetos, serviços, contacto e topo. Os quatro detalhes de serviços abrem e fecham por teclado. A roda do rato moveu a página para 478 px e de volta ao início, com a opacidade da arte a regressar a 1.
+- axe-core 4.14.1 sem violações nos conjuntos WCAG 2 A/AA, 2.1 A/AA e 2.2 AA na homepage inicial a 320, 390, 768, 1440 e 1920 px. Falta avaliação manual completa com leitor de ecrã, aparelhos reais e outros motores de browser. Não medi INP de campo, FPS em GPU real ou Core Web Vitals de produção.
+- [Sem JavaScript](evidence/phase3/nojs.jpg), [WebGL ausente](evidence/phase3/nowebgl.jpg), [movimento reduzido](evidence/phase3/reduced.jpg) e [GLB atrasado com scroll](evidence/phase3/slow.jpg). Nos três primeiros casos não houve pedido do GLB. Verifiquei a troca de preferência em tempo real, o regresso do Canvas, o fallback após perda de contexto e o erro 404 simulado. Com JavaScript desativado, as seis secções, serviços, email e telefone continuam disponíveis. O formulário EmailJS requer JavaScript.
+- Testei o formulário com pedidos intercetados localmente. Campos obrigatórios, email inválido, texto em branco, espera, tentativa duplicada, erro 400 com dados preservados e sucesso 200 com limpeza. [Erro desktop](evidence/phase3/error-1440.jpg) · [Erro mobile](evidence/phase3/error-390.jpg) · [Sucesso desktop](evidence/phase3/success-1440.jpg) · [Sucesso mobile](evidence/phase3/success-390.jpg). Não enviei emails reais nem confirmei a disponibilidade remota dos destinos externos. Os erros de rede 400 e 404 foram provocados nos testes. Não observei erros na navegação normal do build final.
+
+### Revisão e reprodução
+
+Servidor local de revisão em [127.0.0.1:3197](http://127.0.0.1:3197/). Na raiz, se necessário, executar `npm ci`, depois `npm run dev` e abrir [localhost:3000](http://localhost:3000/). Para rever o build sem o indicador de desenvolvimento, parar o servidor de desenvolvimento, executar `npm run build` e `npm run start -- -H 127.0.0.1 -p 3197`. O build precisa de acesso às fontes next/font. Os testes exploratórios foram executados com scripts temporários fora do projeto. O formulário da aplicação mantém o envio real ativo fora dos testes.
+
+Para regenerar a escultura de Sobre, usar Blender 4.3.2 com a fonte aprovada em assets/3d-source/reino-logo.blend. Estes comandos reescrevem studio.blend, studio.png e o WebP derivado. O sharp está disponível no lockfile.
+
+```powershell
+$blender = "$env:TEMP/reino-qa/blender-4.3.2-windows-x64"
+& "$blender/blender.exe" -b --factory-startup --python-exit-code 1 --python scripts/blender/build_studio.py
+node -e "require('sharp')('assets/3d-source/studio.png').webp({quality:90}).toFile('public/images/reino-studio.webp')"
+```
+
+### Checkpoint de Arthur
+
+Rever o ritmo entre projetos, serviços e processo, a escultura de Sobre, os textos e a facilidade de contacto. Aguardar aprovação visual da homepage. A fase 4 e os projetos comerciais ficam por iniciar. O laboratório deverá ser retirado ou desativado antes do lançamento. Nenhum commit, push, merge ou deploy executado. Sugestões de títulos se Arthur optar por guardar o trabalho — `refactor: migrate legacy styles to Tailwind` e `feat: rebuild homepage editorial layout`.
+
+## Segunda ronda de polimento da fase 3
+
+18 de dezembro de 2026 · Aguardar revisão visual de Arthur. A fase 4 continua por iniciar. Sem casos individuais, novos projetos, commits, push, merge ou deploy.
+
+### Revisão visual
+
+Abrir [o índice local](evidence/polish/index.html) no browser. Os ficheiros estão em `docs/evidence/polish` e ficam fora da aplicação pública. Quatro gravações do Chrome com Playwright e FFmpeg, sem áudio, com cerca de 10 a 13 segundos cada.
+
+- [Hero, máscara e parallax dos projetos](evidence/polish/projects.webm)
+- [Quatro serviços no desktop](evidence/polish/services.webm) e [por toque simulado](evidence/polish/mobile.webm)
+- [Processo e escultura das 31 lâminas](evidence/polish/studio.webm)
+- Homepage completa com movimento reduzido em [1440](evidence/polish/full-1440.jpg), [390](evidence/polish/full-390.jpg), [768](evidence/polish/full-768.jpg) e [1920](evidence/polish/full-1920.jpg). Este modo mostra todas as figuras na mesma captura. O índice inclui também as vistas de cada secção durante o scroll normal.
+- [Galeria desktop](evidence/polish/portfolio-1440.jpg), [galeria mobile](evidence/polish/portfolio-390.jpg), [erro simulado](evidence/polish/error-390.jpg) e [sucesso simulado](evidence/polish/success-1440.jpg).
+
+### Decisões e implementação
+
+- Mantive a composição, os materiais e a animação aprovados da Hero, com a mesma fonte 3D e o mesmo poster. A dupla Space Grotesk e Manrope, o PT-PT e a base Tailwind v4 continuam em uso.
+- `app/portfolio/projects.ts` contém apenas Flux e Shard. O estado tipado determina a legenda. Ambos são «Apenas design UX/UI». Uma alteração futura do estado de Flux depende de confirmação. Removi Vault e Boni da apresentação, mantendo os PNG de origem intactos. `src/sections/Projects.tsx` gera as duas galerias com os destinos Dribbble originais. A composição alterna a posição das legendas, abre uma máscara em degraus e desloca a imagem com o scroll. O título entra linha a linha na composição e o Contacto retoma o movimento na segunda linha. Sem links de código ou de demonstração.
+- `src/sections/Services` mantém details e summary, com os quatro ícones locais e desenhos SVG próprios. A entrada na vista e a reabertura ativam as animações finitas através de IntersectionObserver. O cursor desenha uma interface, os sinais de código abrem uma janela e recebem a confirmação, os anéis montam um volume e três cartazes recebem camadas de ilustração. Conteúdo acessível por teclado, clique e toque.
+- `Process.tsx` e `process.module.css` usam 19 contornos e quatro poses. A partir de 64 rem de largura e 36 rem de altura, com suporte para timelines de vista e movimento permitido, o gráfico acompanha a coluna de texto em posição sticky. As restantes composições mostram uma figura por etapa. Sem bloqueio ou avanço forçado.
+- `src/scenes/studio` carrega perto do Sobre em dispositivos elegíveis. O modelo da Hero fornece RUpper. Uma única malha instanciada desenha as 31 lâminas com reflexos calculados no shader. A posição intermédia segue a distribuição de `scripts/blender/build_studio.py`, com cinco lâminas prateadas. A espessura é adaptada a partir da malha web e o bisel e a luz diferem ligeiramente do render Cycles. O contexto só redesenha quando muda a posição ou a dimensão, até 960 px por lado. O WebP original cobre touch, redução de movimento e falhas. Nenhuma alteração aos originais Blender.
+- A única dependência nova desta ronda foi Lenis 1.3.32, fixado no package.json e lockfile após verificação de compatibilidade. O layout monta `src/components/motion/SmoothScroll.tsx` uma vez. Segui a [integração oficial com GSAP](https://github.com/darkroomengineering/lenis#gsap-scrolltrigger). Um ticker converte segundos em ms, com autoRaf desligado, lagSmoothing(0), ScrollTrigger.update e lerp de 0,145. A janela continua a gerir o scroll. Fragmentos locais têm foco, histórico e interrupção por teclado. As mudanças de rota interrompem a inércia. Touch e movimento reduzido mantêm scroll nativo. A desmontagem remove listeners, ticker e controlador. A Hero continua a renderizar a pedido.
+- Atualizei AGENTS e os quatro documentos de orientação. As instruções atuais prevalecem sobre o inventário original.
+
+### Testes e correções
+
+- As compilações de desenvolvimento e produção partilhavam .next. Uma execução recebeu HTTP 400 para os chunks substituídos e foi descartada. Repeti a validação de produção numa cópia temporária com as mesmas fontes, código, assets, package.json e lockfile. Confirmei a igualdade por hash de app, src, public e dos dois manifestos. Mantive o servidor de desenvolvimento na porta 3000.
+- `npm ci --no-fund --no-audit`, `npx tsc --noEmit`, `npm run lint`, `npm run build` e `git diff --check` passaram. Mantêm-se os avisos do npm sobre scripts de instalação e do Node sobre module.register e localStorage, além da normalização de fins de linha pelo Git no Windows.
+- Chrome 158 com Playwright temporário e WebGL via SwiftShader. Capturas em 320×640, 360×800, 390×844, 768×1024, 1024×768, 1280×720, 1440×900 e 1920×1080. Sem scroll horizontal da página. Corrigi títulos sobrepostos na grelha estática do Processo e letras cortadas na máscara do Contacto. Confirmei também larguras de títulos e apenas dois destinos Dribbble em ambas as rotas com movimento reduzido, incluindo 640 px.
+- Inspecionei as gravações por amostragem de 16 instantes por vídeo e medi o movimento durante scroll real de roda no Chrome. Em três janelas de 2,1 s a 1440 px, observei 48 valores distintos da máscara, 75 transformações do primeiro contorno do Processo e 99 chamadas WebGL com as 31 instâncias no Sobre. Verifiquei os quatro vídeos e os links do índice local. Estes números caracterizam a execução de teste.
+- Teclado, salto para conteúdo, abertura e fecho do menu, Escape, âncoras, Hero, repetição, cursor, scroll inverso, expansões com Enter e Espaço, contacto e regresso ao topo. Testei /, /portfolio e /lab/hero. Voltar de /portfolio restaurou a posição de Projetos com diferença de 0 px em 390, 768 e 1440. Testei também avançar e voltar entre fragmentos.
+- O axe detetou inicialmente nomes acessíveis diferentes dos textos visíveis nos links de projeto. Separei as legendas e os links. Na repetição, zero violações nas regras WCAG A/AA selecionadas na Homepage em 320, 390, 768, 1440 e 1920 e nas duas rotas com movimento reduzido em 390 e 1440. Sem auditoria integral ou leitor de ecrã físico.
+- Testei sem JS, sem WebGL, com GLB atrasado e indisponível, perda de contexto em cada cena e mudança de preferência em tempo real. O CTA e os posters permaneceram disponíveis. Com movimento reduzido, zero canvas e Lenis desligado. O 404 do modelo foi simulado. A perda forçada da Hero gerou um aviso do Three sobre a extensão de contexto. O poster regressou. Sem JS continuam disponíveis email e telefone.
+- Formulário com EmailJS intercetado em 390 e 1440. Validação de vazio e dados inválidos, espera, prevenção de duplo envio, erro 400 simulado com retenção dos valores e sucesso com limpeza. Não foi enviado email real.
+
+### Comparação de desempenho
+
+Builds locais Next 15.3.2 antes e depois, Chrome sem limitação de rede, três contextos novos por tamanho. Antes de editar as secções, compilei a versão anterior em separado, já com o pacote Lenis instalado mas sem o importar. Usei Resource Timing mais a transferência do documento HTML. A amostra inicial foi recolhida aos 2,5 s. Para o total, forcei a descodificação das imagens e visitei o Sobre. LCP e CLS são medianas iniciais anteriores a esse deslocamento.
+
+| Indicador | Desktop 1440 antes | Desktop depois | Touch 390 antes | Touch depois |
+| --- | ---: | ---: | ---: | ---: |
+| Inicial, bytes | 835 447 | 804 401 | 381 517 | 373 756 |
+| Total, bytes | 870 223 | 840 988 | 411 803 | 391 860 |
+| JS inicial, bytes | 407 182 | 418 549 | 117 829 | 120 006 |
+| GLB total, bytes | 84 806 | 84 806 | 0 | 0 |
+| LCP inicial, ms | 76 | 84 | 80 | 80 |
+| CLS inicial | 0,0010 | 0,0010 | 0,0013 | 0,0013 |
+
+O First Load JS da raiz reportado pelo Next passou de 115 para 116 kB. A transferência total caiu 3,4% no desktop e 4,8% no mobile. A redução nas imagens compensou o acréscimo de JavaScript. O modelo permaneceu em cache durante a segunda cena. O LCP desktop variou de 68 a 500 ms antes e de 80 a 440 ms depois. A execução local, o cache do otimizador de imagens e o uso de GPU por software limitam a comparação. Faltam hardware real, Safari e Firefox, rede móvel e métricas de campo. Os testes confirmaram os URLs presentes no código, sem verificar a disponibilidade externa dos projetos.
+
+### Como rever
+
+Abrir [a versão de produção local](http://127.0.0.1:3198/) enquanto o processo estiver ativo, ou executar `npm ci` e `npm run dev` na raiz e visitar [localhost:3000](http://localhost:3000/). Para uma compilação de produção local, usar `npm run build` e `npm run start -- -H 127.0.0.1 -p 3198` com a porta disponível e sem outro Next a escrever na mesma pasta .next. O build requer acesso às fontes. O formulário está ligado ao EmailJS fora dos testes.
+
+Rever a cadência das máscaras, abrir cada serviço, percorrer o Processo nos dois sentidos e observar o leque metálico no Sobre. Repetir com movimento reduzido. O próximo passo é a aprovação visual de Arthur.
