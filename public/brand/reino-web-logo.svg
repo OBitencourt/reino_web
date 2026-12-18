@@ -1,0 +1,30 @@
+<svg width="50" height="59" viewBox="0 0 50 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_304_68)">
+<rect x="0.0667489" y="0.0671952" width="5.0191" height="8.44016" fill="#832EFF" stroke-width="0.133498" stroke="#832EFF"/>
+<rect x="1.04075" y="53.0176" width="18.1791" height="5.74993" fill="#832EFF" stroke-width="0.133498" stroke="#832EFF"/>
+<rect x="7.44004" y="0.0667871" width="4.95887" height="8.33995" fill="#832EFF" stroke-width="0.133498" stroke="#832EFF"/>
+<rect x="14.8375" y="0.0668977" width="5.36261" height="8.44016" fill="#832EFF" stroke-width="0.133498" stroke="#832EFF"/>
+<path d="M10.0785 58.644L10.0785 4.23683" stroke-width="10.2526" stroke="#832EFF"/>
+</g>
+<path d="M23.8888 37.2325C30.6786 37.2325 40.6368 43.3894 40.6368 58.7388" stroke-width="10.2526" stroke="white"/>
+<path d="M16.6744 15.2014H27.552C29.9001 15.2014 32.3442 15.479 34.1962 16.9225C40.478 21.8187 40.2071 32.3028 33.1662 36.2177C31.6064 37.085 29.7736 37.2324 27.9889 37.2324H16.6744" stroke-width="10.2526" stroke="white"/>
+<rect x="31.5601" y="52.951" width="18.3126" height="5.88342" fill="white"/>
+<defs>
+<filter id="filter0_n_304_68" x="0" y="3.8147e-05" width="20.2668" height="58.8343" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="5.6656346321105957 5.6656346321105957" stitchTiles="stitch" numOctaves="3" result="noise" seed="4354" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_304_68">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>
