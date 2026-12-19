@@ -1,5 +1,7 @@
 # Preparação para integrar o redesign em master
 
+> **Atualização de 19 de dezembro de 2026.** Este inventário é histórico. O PR #2 integrou só o protótipo. Consultar o [diagnóstico de produção](PROGRESS.md) e o [procedimento atualizado](../README.md#publicar-na-vercel) antes da próxima integração.
+
 Inventário de 18 de dezembro de 2026, antes de qualquer limpeza. «Local» identifica um ficheiro presente no disco e ausente do índice do Git. As unidades MB e GB são decimais. Os números medem ficheiros no disco, não o tamanho comprimido do histórico.
 
 **Decisão pendente de Arthur.** Nenhum ficheiro foi arquivado, movido, apagado ou retirado do índice nesta auditoria. As regras adicionadas ao .gitignore protegem contra inclusões acidentais. Os ficheiros ignorados precisam de cópia independente antes de qualquer limpeza, troca de máquina ou eliminação do checkout.
@@ -73,7 +75,7 @@ O browser pediu os dez recursos públicos. Não houve pedidos a candidatos a arq
 
 ### Manutenção 3D
 
-O script do logótipo lê o SVG de marca, escreve os contornos, a fonte Blender e o GLB, e gera as provas de material. Cria a pasta de evidência quando necessário. O script do Sobre abre reino-logo.blend e grava studio.blend e studio.png. O WebP final permanece em public. Conservar a rota de laboratório enquanto o gerador de poster depender de /lab/hero na porta 3197. As instruções de regeneração permanecem no PROGRESS.md.
+O script do logótipo lê o SVG de marca, escreve os contornos, a fonte Blender e o GLB, e gera as provas de material. Cria a pasta de evidência quando necessário. O script do Sobre abre reino-logo.blend e grava studio.blend e studio.png. O WebP final permanece em public. Desde 19 de dezembro, o gerador de poster usa a homepage na porta 3197. A rota de laboratório foi removida.
 
 | Caminho | Bytes | Git |
 | --- | ---: | --- |

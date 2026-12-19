@@ -1,8 +1,65 @@
-# Reino Web 2.0 · 18 de dezembro de 2026
+# Reino Web 2.0 · 19 de dezembro de 2026
 
-**Preparação para integrar em master** · [Inventário e proposta de arquivo](MERGE_PREPARATION.md). Os links de revisão abaixo remetem para ficheiros locais. As capturas das fases 2 e 3, os vídeos e o índice HTML não são distribuídos num clone novo. As provas iniciais continuam rastreadas. A auditoria atualizou o .gitignore e confirmou os recursos usados pelo site. Nenhum original foi retirado. A decisão de arquivo e a integração ficam pendentes.
+## Preparação para produção · 19 de dezembro
 
-**Estado atual** · [Segunda ronda de polimento da fase 3](#segunda-ronda-de-polimento-da-fase-3) · [Vídeos e capturas](evidence/polish/index.html). As entradas anteriores descrevem versões históricas. A seleção pública atual inclui apenas Flux e Shard.
+**O redesign completo está na branch local `redesign/reino-web-v2`.** Falta publicar as correções com o redesign, integrar em `master` e validar o novo deployment. [Procedimento de publicação](../README.md#publicar-na-vercel). Nenhum commit, push, merge ou deploy foi executado nesta ronda.
+
+### Git e deployment
+
+- À partida, `master` local e remota coincidiam em `315e7dc66948dc32cf7a6e6dec78fc8c103996d8`. O [PR #2](https://github.com/OBitencourt/reino_web/pull/2) integrou `c57feb7` sobre `1749835` às 23h49 UTC de 18 de dezembro. As árvores do merge e de `c57feb7` têm o mesmo identificador Git, `5b9cfe23f66d9fd15d67e37b8dc3523c0f06be7d`. A integração reproduziu o protótipo enviado.
+- `b9477df63651771bf3b6d3d75bb804570ebc12e5`, criado às 23h43 UTC, ficou um commit à frente de `origin/redesign/reino-web-v2`. Contém a migração da fase 2, a homepage da fase 3 e o último polimento. A diferença para a master abrange 85 ficheiros. Trocar de branch e atualizar a master deixou esse commit na branch local. Limpar a cache de um deployment antigo não o inclui.
+- O [estado publicado pela Vercel no GitHub](https://api.github.com/repos/OBitencourt/reino_web/commits/315e7dc66948dc32cf7a6e6dec78fc8c103996d8/status) assinala falha no [deployment de produção](https://vercel.com/obitencourts-projects/reino-web/3cm3epbUoajWCiR53Bdc9aBBpQns) às 23h50 UTC. O disparo automático funcionou. Dos três registos de produção consultados, o sucesso mais recente era `d653eb4` de 13 de novembro de 2025. Não foi verificado qual o deployment associado ao domínio.
+- O [boletim da Vercel](https://vercel.com/kb/bulletin/react2shell) documenta o bloqueio de versões vulneráveis. É a explicação provável para a falha apesar da compilação bem-sucedida. A mensagem final dos logs privados e as definições do painel não estavam acessíveis. A branch automática `22bff15` parte de `1749835` e propõe apenas Next 15.3.8 nos manifestos. Essa versão ainda é afetada por avisos posteriores.
+
+### Segurança e compatibilidade
+
+| Pacote | Instalado antes do ajuste | Validado |
+| --- | --- | --- |
+| Next.js e eslint-config-next | 15.3.2 | 15.5.31 |
+| React e React DOM | 19.1.0 | 19.3.1 |
+| React Three Fiber | 9.1.2 | 9.8.2 |
+| Tailwind CSS e @tailwindcss/postcss | 4.1.7 | 4.3.5 |
+| PostCSS do Next | 8.4.31 | 8.5.35 |
+| sharp | 0.34.1 | 0.35.6 |
+| TypeScript | 5.8.3 | 5.9.3 |
+| ESLint | 9.27.0 | 9.39.5 |
+
+O [aviso do App Router](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) e o [aviso de otimização de imagens](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) de 15 de dezembro indicam 15.5.31 como correção da série 15. O [aviso de React Server Components](https://github.com/react/react/security/advisories/GHSA-xqc2-xf4c-x3h3) inclui a correção 19.3.1 nos pacotes de servidor. Foi atualizado também o Next, que integra o código RSC.
+
+Fiber 9.8.2 aceita React 19.3 e Three ≥ 0.156. Mantive Three 0.177.0, GSAP e ScrollTrigger 3.13.0, Lenis 1.3.32 e EmailJS 4.4.1. O Next fixa PostCSS 8.4.31, pelo que o `override` se limita ao PostCSS do Next. Rever ao atualizar o framework. O lockfile inclui os binários opcionais para Linux x64. Não foi usado `--force`.
+
+No lockfile do redesign, `npm audit` passou de 16 ocorrências (3 críticas, 9 altas, 3 moderadas e 1 baixa) para zero. `npm audit --omit=dev` também terminou a zero. `npm ci`, `npm ls` das dependências verificadas, `npx tsc --noEmit`, `npm run lint`, `npm run build` e `git diff --check` passaram em Windows com Node 26.13.0 e npm 11.20.0. O lint usa a CLI do ESLint em app e src. O npm avisa que o ESLint 9 está fora de suporte. É a última major aceite por eslint-config-next 15.5.31. O Node emitiu o aviso experimental de localStorage durante a renderização estática.
+
+### Comparação com o último polimento
+
+Repeti a instalação, tipos, lint e build numa pasta temporária com os ficheiros rastreados e as correções, sem copiar `.next`, `node_modules`, `.env` ou capturas locais. O Next detetou também o lockfile da pasta de QA acima dessa cópia. O aviso não apareceu na raiz do repositório. As duas compilações produziram os mesmos valores de First Load JS e CSS com hashes idênticos.
+
+| Indicador | Protótipo em master | Último polimento | Build corrigido |
+| --- | ---: | ---: | ---: |
+| First Load JS de / | 162 kB | 116 kB | 118 kB |
+| Next.js | 15.3.2 | 15.3.2 | 15.5.31 |
+| /lab/hero | presente | presente | 404 |
+
+O build atual gerou páginas estáticas para `/` e `/portfolio` (111 kB na segunda), com 103 kB partilhados. A diferença de 2 kB na raiz foi medida após a atualização das dependências. Na comparação com a cópia local do polimento em `%TEMP%/reino-qa/polished`, 62 dos 63 ficheiros de app, src e public coincidem após normalizar fins de linha. A única remoção é a página experimental. O HTML compilado inclui os títulos das secções, Flux e Shard. O gerador do poster passou a usar `/` na porta 3197. A saída em pasta temporária tem o mesmo SHA-256 do WebP aprovado.
+
+| Medição no Chrome | 1440 anterior | 1440 atual | 390 anterior | 390 atual |
+| --- | ---: | ---: | ---: | ---: |
+| Transferência inicial, bytes | 804 401 | 813 924 | 373 756 | 375 385 |
+| Transferência total, bytes | 840 988 | 850 513 | 391 860 | 393 489 |
+| JS inicial, bytes | 418 549 | 427 944 | 120 006 | 121 537 |
+| GLB total, bytes | 84 806 | 84 806 | 0 | 0 |
+| LCP inicial, ms | 84 | 84 | 80 | 80 |
+| CLS inicial | 0,0010 | 0,0010 | 0,0013 | 0,0013 |
+
+Mesmo ensaio local do polimento, Chrome 158 headless, três contextos por dimensão, sem limitação de rede. Medianas iniciais aos 2,5 s, com o HTML incluído na transferência. Total após descodificar as imagens e visitar o Sobre. O First Load JS do Next exclui a cena carregada dinamicamente. O LCP desktop variou de 80 a 492 ms. São dados de laboratório com GPU por software.
+
+### Verificação visual
+
+Playwright e Chrome em 320×640, 390×844, 768×1024, 1024×768, 1440×900 e 1920×1080. Sem overflow horizontal observado. Confirmei as duas cenas 3D e Lenis no desktop, movimento da sequência do Processo, poster em touch, movimento reduzido e ausência de WebGL. Sem WebGL, o scroll suave continua disponível para apontador preciso. Sem JavaScript, o conteúdo e os contactos diretos permanecem. Em 390 e 1440 testei foco, teclado, âncoras, regresso do portfólio, serviços e formulário. Menu móvel com Escape em 390. Erro e sucesso EmailJS intercetados localmente, sem envio real. Nenhum erro inesperado de página, consola ou HTTP na repetição final. Faltam dispositivos físicos, outros motores e validação no domínio.
+
+[Hero desktop](evidence/production/hero-normal-1440.jpg) · [Hero mobile](evidence/production/hero-normal-390.jpg) · [Processo](evidence/production/process-1440.jpg) · [Sobre](evidence/production/studio-1440.jpg) · [Portfólio](evidence/production/portfolio-390.jpg) · [Página com movimento reduzido](evidence/production/full-reduced-1440.jpg)
+
+As capturas de revisão são locais e ignoradas pelo Git. O [inventário de arquivo](MERGE_PREPARATION.md) e as entradas abaixo são históricos. As instruções antigas de acesso ao laboratório deixaram de se aplicar.
 
 ## Fase 0 · Observado e testado
 
