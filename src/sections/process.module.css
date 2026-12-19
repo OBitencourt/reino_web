@@ -1,0 +1,115 @@
+.stage {
+  display: none;
+}
+.study,
+.sequence {
+  color: var(--color-brand);
+}
+.study {
+  width: clamp(7.5rem, 28vw, 10rem);
+}
+.study rect,
+.sequence rect {
+  --discover: translateX(calc(var(--i) * 4px)) scale(0.95);
+  --design: rotate(calc(var(--i) * 9.5deg)) scale(1.7, 0.64);
+  --build: translateY(calc(var(--i) * 6px)) scale(1.14, 0.55) rotate(45deg);
+  --launch: rotate(-38deg) translateX(calc(var(--i) * 6px)) rotate(calc(var(--i) * 10deg))
+    scale(0.98, 0.48);
+}
+.study[data-step="0"] rect {
+  transform: var(--discover);
+}
+.study[data-step="1"] rect {
+  transform: var(--design);
+}
+.study[data-step="2"] rect {
+  transform: var(--build);
+  rx: 10px;
+}
+.study[data-step="3"] rect {
+  transform: var(--launch);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .study {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @media (min-width: 64rem) and (min-height: 36rem) {
+      .journey {
+        display: grid;
+        grid-template-columns: 48% 46%;
+        gap: 6%;
+        view-timeline: --steps block;
+        view-timeline-inset: 49% 49%;
+      }
+      .journey ol {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .journey li {
+        min-height: clamp(17rem, 36svh, 26rem);
+        padding-block: 1.5rem 3rem;
+      }
+      .journey h3 {
+        font-size: clamp(2rem, 3.55vw, 4.2rem);
+      }
+      .journey li div {
+        padding-bottom: 1.5rem;
+      }
+      .study {
+        display: none;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        position: sticky;
+        align-self: start;
+        top: 16svh;
+        height: 68svh;
+      }
+      .sequence {
+        width: min(100%, 68svh);
+        stroke-width: 0.7;
+      }
+      .sequence rect {
+        animation: morph linear both;
+        animation-timeline: --steps;
+      }
+    }
+  }
+}
+@keyframes unfold {
+  from {
+    transform: rotate(-60deg) scale(0.6);
+    stroke-dasharray: 60 100;
+  }
+  to {
+    transform: none;
+    stroke-dasharray: 400 0;
+  }
+}
+/* Each pose centres on its corresponding quarter of the text column. */
+@keyframes morph {
+  0%,
+  16% {
+    transform: var(--discover);
+    rx: 50px;
+  }
+  34%,
+  41% {
+    transform: var(--design);
+    rx: 50px;
+  }
+  59%,
+  66% {
+    transform: var(--build);
+    rx: 10px;
+  }
+  84%,
+  100% {
+    transform: var(--launch);
+    rx: 50px;
+  }
+}

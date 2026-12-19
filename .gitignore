@@ -12,6 +12,19 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+
+# Local review captures. Keep Markdown and source assets visible to Git.
+/docs/evidence/**/*.jpg
+/docs/evidence/**/*.png
+/docs/evidence/**/*.webm
+/docs/evidence/polish/index.html
+
+# Blender backups and intermediate renders, never the editable .blend files
+/assets/3d-source/*.blend[0-9]*
+/assets/3d-source/studio.png
+/scripts/blender/__pycache__/
 
 # next.js
 /.next/

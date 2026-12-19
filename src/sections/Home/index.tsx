@@ -1,120 +1,59 @@
-import Image from "next/image"
-import Container from "../../style"
-import { ButtonsWrapper, Divider, FirstBricksBlur, PrimaryButton, SecondaryButton, SecondBricksBlur, Subtitle, Title, Wrapper } from "./style"
-import Appear from "@/src/animations/appear"
-import { useEffect } from "react"
+import Link from "next/link";
+import Arrow from "@/src/components/Arrow";
+import Artwork from "@/src/scenes/reino-logo/Artwork";
 
-const Home = () => {
-
-    const handleSectionNavigation = (id: string) => {
-        const section = document.getElementById(id)
-        if(section) {
-            section.scrollIntoView({ behavior: "smooth" })
-        }
-    }
-
-    useEffect(() => {
-        document.body.style.overflowY = "hidden"
-        setTimeout(() => {
-            document.body.style.overflowY = "auto"
-        }, 3000)
-    }, [])
-
-    return (
-        <>
-            <section 
-                style={{
-                    paddingTop: '70px',
-                    height: "90dvh",
-                    position: 'relative'
-                }}
+export default function Home({ projectsHref }: { projectsHref: string }) {
+  return (
+    <section
+      aria-labelledby="headline"
+      className="flex min-h-[calc(100svh-5rem)] flex-col md:min-h-[calc(100svh-6rem)]"
+    >
+      <div className="grid grow items-center gap-y-4 pt-10 sm:pt-14 lg:grid-cols-[53%_47%] lg:py-4">
+        <div className="relative z-10 motion-safe:transition-transform motion-safe:duration-700 motion-safe:starting:translate-y-3">
+          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[.12em] text-[#ccc9d1] uppercase sm:text-xs">
+            <span className="size-2 rounded-full bg-brand" />
+            Estúdio digital independente
+          </p>
+          <h1
+            id="headline"
+            className="mt-6 font-display text-[clamp(2.6rem,15.2vw,5.75rem)] leading-[.98] font-medium tracking-[-.059em] text-[#f6f5f7] lg:mt-8 lg:text-[min(7.5vw,8.2rem)]"
+          >
+            O digital
+            <br />
+            não precisa
+            <br />
+            ser comum<span className="text-brand">.</span>
+          </h1>
+          <p className="mt-6 max-w-[25em] text-base leading-[1.55] text-muted sm:text-lg lg:mt-8 lg:text-[clamp(1.05rem,1.35vw,1.35rem)]">
+            Criamos websites e experiências digitais para marcas que querem destacar-se.
+          </p>
+          <div className="mt-7 motion-safe:transition-transform motion-safe:duration-700 motion-safe:delay-75 motion-safe:starting:translate-y-2 flex flex-wrap items-center gap-x-[clamp(1.25rem,2.4vw,3rem)] gap-y-2 text-sm max-[380px]:text-[13px] max-[380px]:gap-x-3 font-semibold lg:mt-10 lg:text-base">
+            <Link
+              href="/#contact"
+              className="group flex min-h-13 items-center gap-4 max-[380px]:gap-2 max-[380px]:px-3 rounded-md bg-brand px-4 text-white transition-colors hover:bg-[#7021e3] sm:gap-7 sm:px-6 lg:min-h-15"
             >
-                <Container style={{maxWidth: "1800px"}}>
-                    <div style={{display: "flex", justifyContent: "center",}}>
-
-                        <Wrapper>
-                            <Appear yAxis={-20} durationTime={1} delay={0.5}>
-
-                                <Title>
-                                    Bem vindo ao 
-                                    <br/>
-                                    <span>
-                                        Reino Web
-                                    </span>
-                                </Title>
-                                <Subtitle>
-                                    Construa seu império digital com a gente.
-                                </Subtitle>
-                            </Appear>
-
-                            
-                            <Divider />
-
-                            <Appear yAxis={-20} delay={1.5} durationTime={0.8}>
-                                <ButtonsWrapper>
-                                    <PrimaryButton
-                                        onClick={() => handleSectionNavigation("contact")}
-                                    >
-                                        Fale Conosco!
-                                        <div className="bg-(--cs) rounded-full p-2 ml-6">
-                                            <Image 
-                                                src="/images/arrow-bottom.svg"
-                                                width={20}
-                                                height={20}
-                                                alt="arrow-down"
-                                            />
-                                        </div>
-                                    </PrimaryButton>
-                                    <SecondaryButton
-                                        onClick={() => handleSectionNavigation("services")}
-                                    >
-                                        Nossos Serviços
-                                    </SecondaryButton>
-                                </ButtonsWrapper>
-                            </Appear>
-
-                            <Appear delay={2} durationTime={2}>
-
-                                <FirstBricksBlur />
-                                <Image 
-                                    src="/images/brick-with-mask.webp"
-                                    alt="bricks"
-                                    width={800}
-                                    height={200}
-                                    loading="lazy"                               
-                                    style={{
-                                        height: 'auto',
-                                        position: 'absolute',
-                                        bottom: '-55px',
-                                        left: '-180px',
-                                        zIndex: -2
-                                    }}
-                                />
-                                <SecondBricksBlur />
-                                <Image 
-                                    src="/images/brick-with-mask2.webp"
-                                    alt="bricks"
-                                    width={800}
-                                    height={200}
-                                    loading="lazy"
-                                    style={{
-                                        height: 'auto',
-                                        position: 'absolute', 
-                                        bottom: '-100px',
-                                        right: '-170px',
-                                        filter: 'opacity(80%)',
-                                        zIndex: -2                                    
-                                    }}
-                                />
-                            </Appear>
-
-                        </Wrapper>
-                    </div>
-                </Container>
-            </section>
-        </>
-    )
+              Iniciar um projeto{" "}
+              <Arrow className="motion-safe:transition-transform group-hover:motion-safe:translate-x-0.5 group-hover:motion-safe:-translate-y-0.5" />
+            </Link>
+            <Link
+              href={projectsHref}
+              className="group flex min-h-12 items-center gap-2 transition-colors hover:text-brand-soft"
+            >
+              Explorar projetos{" "}
+              <Arrow className="size-4 rotate-45 motion-safe:transition-transform group-hover:motion-safe:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+        <Artwork />
+      </div>
+      <a
+        href="#projetos"
+        className="flex min-h-16 items-center gap-4 font-mono text-[11px] tracking-[.14em] text-[#bebbc4] uppercase transition-colors hover:text-white lg:min-h-20"
+      >
+        <Arrow className="size-4 rotate-[135deg]" />
+        Descer
+        <span className="h-px grow bg-white/15" />
+      </a>
+    </section>
+  );
 }
-
-
-export default Home

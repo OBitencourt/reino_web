@@ -10,7 +10,7 @@ O movimento reforça a marca, orienta leitura e revela relações; nunca impede 
 | Sequência editorial | GSAP, ScrollTrigger, React refs | revela linhas, máscara, sticky, timeline |
 | Cena 3D | Blender + GLB, Three.js / R3F, Drei se útil | logo, câmara, materiais e luz |
 | Shaders | GLSL apenas com benefício comprovado | distorção, ruído, transição |
-Motion existente pode ser usado onde já funciona; evitar duplicar GSAP para a mesma propriedade. Lenis é opcional depois de validar scroll nativo. Não adicionar Web Audio. Não usar custom cursor se prejudica acessibilidade. Não usar plugins pagos ou dependências não compatíveis sem autorização.
+Motion existente pode ser usado onde já funciona; evitar duplicar GSAP para a mesma propriedade. Lenis é obrigatório na raiz da aplicação para dispositivos com apontador preciso e movimento permitido. Não adicionar Web Audio. Não usar custom cursor se prejudica acessibilidade. Não usar plugins pagos ou dependências não compatíveis sem autorização.
 
 ## Hero: requisito de fidelidade ao SVG
 Fonte: public/brand/reino-web-logo.svg (viewBox 0 0 50 59). A parte roxa forma o eixo/torre, a parte branca forma a curva e a perna do R. A geometria precisa sobreviver à escultura 3D. A serifa, recortes e proporções devem manter a leitura a 0°; não usar uma torre de xadrez genérica. A textura granulada original pode ser interpretada com roughness/normal discreta, sem reproduzir ruído vetorial dentro de um material caro.
@@ -43,13 +43,15 @@ A história espacial precisa ter um ponto de repouso frontal reconhecível. Se o
 - Controlar cleanup de GSAP com gsap.context()/revert ou hook adequado; limpar ScrollTriggers criados, listeners e observers. Não matar triggers de outras secções indiscriminadamente. Recalcular medidas após alterações reais de tamanho/fontes/asset.
 - Render demand/pausa quando a cena estiver em repouso ou fora da viewport (exceto enquanto houver animação efetiva); usar invalidate quando apropriado. Pausar em tab invisível. Limitar DPR e sombras/postprocess; ajustar dinamicamente se medição justificar. Sem loop de render paralelo desnecessário.
 - Uma cena principal na Hero. Se serviços/contato usarem 3D, preferir reuso de assets/Canvas quando for simples, ou carregar isoladamente sob demanda após medir. Não montar vários Canvas pesados simultaneamente só pelo efeito.
-- GSAP para scroll linkage, não iniciar Lenis por padrão. Se Lenis for adotado, centralizar requestAnimationFrame/ticker e sincronizar com ScrollTrigger segundo documentação verificada; respeitar anchors e focus, touch, reduced-motion e cleanup. Evitar capturar wheel e custom scroll container quando desnecessário.
+- Seguir a [integração oficial do Lenis](https://github.com/darkroomengineering/lenis#gsap-scrolltrigger). Usar um controlador em src/components/motion, autoRaf desligado, segundos do ticker GSAP convertidos em milissegundos, lagSmoothing(0) e ScrollTrigger.update no evento scroll. Manter a janela como superfície de scroll. Tratar os fragmentos locais com foco e histórico e interromper a inércia ao navegar. Desmontar ao mudar a preferência. Touch e movimento reduzido usam scroll nativo.
+- Para Projetos e Processo, preferir timelines CSS ligadas à vista onde suportadas. Preservar as composições legíveis sem suporte. Os serviços usam SVG e animações finitas na entrada ou reabertura, também por toque e teclado.
+- Sobre usa uma instância da geometria RUpper repetida 31 vezes, segundo scripts/blender/build_studio.py. Carregar perto da secção, renderizar por atualização de scroll ou tamanho e manter o render WebP até a apresentação do primeiro frame.
 - Shaders: arquivos com nomes, comentários sobre uniforms, efeito e limitações; usar somente para efeito aprovado. Disponibilizar versão CSS/poster quando shader falhar. Não escrever um framework de animação geral se timeline local é suficiente.
 
 ## Motion nas secções
 - Projetos: reveal com clip-path/translação curta e hover leve (deslocamento, zoom discreto, ou shader se houver ganho real). Link e informação visíveis antes do hover. Não disparar distorção em todos os elementos.
 - Serviços: accordion/lista com mudança de detalhe visual; animação de expansão curta sem deslocar leitura. Objeto opcional com transição curta, nenhuma ação depende da cena.
-- Processo: desktop sticky opcional; etapas discretas, scroll nativo, sem forçar progressão. Mobile e reduced-motion usam fluxo vertical normal.
+- Processo: gráfico sticky no desktop com espaço suficiente e suporte para a timeline. Manter fluxo livre e ilustrações individuais em mobile e com movimento reduzido.
 - Contacto/footer: mudança de contraste e reveal curto; sem atraso para interagir.
 - Navegação de rota: só depois de validar páginas; preservar comportamento do botão voltar, URL/scroll, foco e acessibilidade. Sem transição que esconda conteúdo ou cause ecrã branco.
 - Ritmo sugerido: microinterações 120–240 ms, reveal editorial 350–700 ms, sequência principal até aprox. 1.6 s. Stagger 30–80 ms entre linhas, evitar escalonar dezenas de letras. Não usar delays fixos longos para dependências visuais.

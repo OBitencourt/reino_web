@@ -21,7 +21,7 @@ try {
       );
     };
   });
-  await page.goto("http://127.0.0.1:3197/lab/hero");
+  await page.goto("http://127.0.0.1:3197/");
   const canvas = page.locator("[data-stage] canvas");
   await canvas.waitFor();
   await page.waitForTimeout(2600); // Sample the settled pose after assembly.

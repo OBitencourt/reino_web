@@ -1,43 +1,25 @@
 import type { Metadata } from "next";
-import { Almarai, DM_Sans, Manrope } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
+import SmoothScroll from "@/src/components/motion/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
-import StyledComponentsRegistry from "./registry";
 
-const almarai = Almarai({
-  variable: "--font-almarai",
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
+const body = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
+const display = Space_Grotesk({ variable: "--font-space", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Reino Web",
-  description: "Reino Web - Soluções Digitais",
+  title: "Reino Web — Estúdio digital independente",
+  description:
+    "Design e desenvolvimento de websites, lojas online e experiências digitais para empresas e marcas pessoais.",
+  icons: { icon: "/brand/reino-web-logo.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${almarai.variable} ${manrope.variable} ${dmSans.variable} antialiased`}
-      >
-        <StyledComponentsRegistry>
-          {children}
-        </StyledComponentsRegistry>
+    <html lang="pt-PT" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <SmoothScroll />
+        {children}
       </body>
     </html>
   );

@@ -61,6 +61,8 @@ Faça componentes reutilizáveis apenas quando houver repetição. Preferir chil
 - Header/Nav: marca, links, CTA, menu mobile.
 - Button/Link: ação primária, secundária e textual; não usar button para link. Estados hover, focus-visible, active, loading/disabled quando aplicável. CTA com texto claro; ícones decorativos aria-hidden.
 - ProjectPreview: imagem, nome, categoria/descrição e link; foco e interação de teclado equivalentes ao hover.
+- A galeria alterna imagem e legenda em doze colunas no desktop. Em mobile a imagem precede a legenda. Usar o estado de cada projeto junto ao índice e um único link descritivo para o design.
+- No processo claro, reservar a tipografia maior à composição com gráfico lateral. A grelha estática usa títulos mais pequenos e uma figura por fase.
 - ServiceList: lista ou accordion semântico, aproveitando details/summary se suficiente.
 - ContactForm: labels reais, tipos, required/validação, estados e feedback acessível.
 - Reveal: wrapper opcional apenas para motion, não alterar semântica dos filhos.

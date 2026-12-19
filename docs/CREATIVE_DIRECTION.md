@@ -57,7 +57,7 @@ Pequeno mosaico editorial ou loop silencioso e original de projetos, apenas se h
 
 ### Projetos selecionados
 Priorizar imagens grandes e uma composição editorial de aspecto próprio, alternando dimensões quando a diferença beneficia a apresentação. Desktop pode usar grid de 2 colunas e um projeto em destaque full-width. Mobile vertical. Cada projeto: nome, tipo, imagem e link acessível. Hover cinematográfico é complementar. Evitar catalogar trabalhos por tecnologias em excesso: comunicar o objetivo e trabalho realizado.
-- Preservar Flux, Vault, Shard e Sr. & Sra. Boni e seus links verificados no código, corrigindo linguagem e assets. Não inventar resultados, métricas, clientes, testemunhos, prémios ou datas.
+- Apresentar exclusivamente Flux e Shard em / e /portfolio, ambos identificados como «Apenas design UX/UI». Manter as imagens e links reais do Dribbble. Flux poderá vir a ser desenvolvido. Até confirmação, não mostrar código, demo ou publicação. Não inventar resultados, métricas, clientes, testemunhos, prémios ou datas.
 - Projeto pessoal/conceptual deve ser identificado. Confirmar quais estão online e quais são design antes de marcar como implementado.
 - Futura rota /portfolio/[slug] pode ser acrescentada após aprovação, com contexto, objetivos, processo, decisões de design, funcionalidades e imagens reais. Evitar páginas vazias. /portfolio deve continuar acessível.
 
@@ -69,8 +69,10 @@ Reformular os serviços existentes em linguagem centrada no cliente:
 - Digital Design: recursos visuais e design para marcas, preservando a oferta de social media design.
 Componente proposto: lista editorial expansível, título, benefício e entrega concreta. Pode existir um objeto/cena que muda com a seleção, se protótipo provar valor; conteúdo funciona sem efeito.
 
+As quatro expansões ilustram um gesto de cada serviço. A grelha recebe uma interface, o código forma uma janela, órbitas constroem um volume e um cartaz desdobra-se em três peças.
+
 ### Processo
-Discover → Design → Develop → Launch. Usar rótulos PT visíveis (Descoberta, Design, Desenvolvimento, Lançamento), com descrição breve. Secção sticky opcional no desktop, layout vertical normal no mobile/reduced-motion. Não transformar isto num carrossel obrigatório.
+A mesma série de contornos transforma-se em círculos, rosácea, planos e leque. A escultura seguinte retoma este movimento com 31 lâminas da curva do R. Usar rótulos PT visíveis (Descoberta, Design, Desenvolvimento, Lançamento), com descrição breve. Secção sticky opcional no desktop, layout vertical normal no mobile/reduced-motion. Não transformar isto num carrossel obrigatório.
 
 ### Sobre
 Estúdio independente; explicar filosofia, atenção ao detalhe e relação entre estética e funcionalidade. Não fingir equipa numerosa ou experiência com grandes clientes. Evitar biografia pessoal longa, se não for relevante para venda.
